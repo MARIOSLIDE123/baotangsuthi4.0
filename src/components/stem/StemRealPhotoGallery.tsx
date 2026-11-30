@@ -143,6 +143,48 @@ export const REAL_STEM_PHOTOS: StemPhotoItem[] = [
     minhChungCategory: 'mc3',
   },
 
+  // MINH CHỨNG CẢI TIẾN MÔ HÌNH NHÀ DÀI Ê-ĐÊ (HOÀN THIỆN SAU CẢI TIẾN)
+  {
+    id: 'mc-3-mo-hinh-sau-cai-tien-1',
+    imageSrc: '/assets/images/stem/stem_mo_hinh_sau_cai_tien_1_can_canh_hien_bep_lua.jpg',
+    title: 'Cận cảnh hiên nhà dài sau cải tiến: Cầu thang đực, cầu thang cái, cối chày và bếp lửa',
+    caption:
+      'Minh chứng cải tiến mô hình nhà dài Ê-đê: hoàn thiện cầu thang đực, cầu thang cái với các họa tiết đặc trưng; bổ sung bếp lửa trong nhà và bộ chày, cối trên sàn hiên nhằm tăng tính xác thực văn hóa, tính thẩm mỹ và giá trị trải nghiệm của sản phẩm.',
+    stage: 'Mô hình sau cải tiến · Minh chứng 3',
+    tag: 'Cầu thang hoa văn · Bếp lửa · Chày cối',
+    minhChungCategory: 'mc3',
+  },
+  {
+    id: 'mc-3-mo-hinh-sau-cai-tien-2',
+    imageSrc: '/assets/images/stem/stem_mo_hinh_sau_cai_tien_2_chinh_dien_cau_thang_chay_coi.jpg',
+    title: 'Chính diện mô hình: Họa tiết đặc trưng cầu thang cái và không gian sinh hoạt văn hóa',
+    caption:
+      'Mô hình chính diện sau cải tiến làm nổi bật cầu thang cái (Ngă) bề thế khắc vầng trăng khuyết và đôi bầu sữa mẹ biểu trưng cho chế độ mẫu hệ; bộ chày cối giã gạo trên sàn hiên Gah và bếp lửa than hồng ấm cúng bên trong nhà.',
+    stage: 'Mô hình sau cải tiến · Minh chứng 3',
+    tag: 'Chính diện · Đôi bầu sữa mẹ & Trăng khuyết',
+    minhChungCategory: 'mc3',
+  },
+  {
+    id: 'mc-3-mo-hinh-sau-cai-tien-3',
+    imageSrc: '/assets/images/stem/stem_mo_hinh_sau_cai_tien_3_goc_nghieng_toan_canh_sa_ban.jpg',
+    title: 'Toàn cảnh sa bàn mô hình sau cải tiến: Tiểu cảnh đại ngàn Tây Nguyên và mã QR',
+    caption:
+      'Góc nghiêng toàn cảnh mô hình trên bục sa bàn hoàn thiện: Tích hợp đầy đủ cầu thang đực/cái, bếp lửa, chày cối kết hợp tiểu cảnh đá rêu, cây rừng Tây Nguyên và tem mã QR số hóa liên kết Bảo tàng sử thi 4.0.',
+    stage: 'Mô hình sau cải tiến · Minh chứng 3',
+    tag: 'Toàn cảnh sa bàn · Tiểu cảnh Tây Nguyên',
+    minhChungCategory: 'mc3',
+  },
+  {
+    id: 'mc-3-mo-hinh-sau-cai-tien-4',
+    imageSrc: '/assets/images/stem/stem_mo_hinh_sau_cai_tien_4_toan_canh_tu_tren_cao.jpg',
+    title: 'Góc nhìn từ trên cao: Cấu trúc mái dốc dài, không gian hiên Gah và chiều sâu nội thất',
+    caption:
+      'Góc chụp từ trên cao làm nổi bật tỉ lệ kiến trúc cân đối của nhà dài Ê-đê, sự liên kết vững chãi giữa sàn hiên với cặp cầu thang sau cải tiến và chiều sâu sinh hoạt ấm cúng nơi bếp lửa trung tâm.',
+    stage: 'Mô hình sau cải tiến · Minh chứng 3',
+    tag: 'Góc nhìn tổng thể · Chiều sâu văn hóa',
+    minhChungCategory: 'mc3',
+  },
+
   // MINH CHỨNG 4: Thuyết trình trong tiết dạy học đường
   {
     id: 'mc-4-toan-canh-lop-hoc',
@@ -270,7 +312,7 @@ export const StemRealPhotoGallery: React.FC = () => {
             }`}
           >
             <FileText className="w-3.5 h-3.5 text-terracotta-700" />
-            <span>Minh chứng 3: Giải pháp cải tiến cầu thang ({REAL_STEM_PHOTOS.filter((p) => p.minhChungCategory === 'mc3').length})</span>
+            <span>Minh chứng 3: Cải tiến mô hình ({REAL_STEM_PHOTOS.filter((p) => p.minhChungCategory === 'mc3').length})</span>
           </button>
 
         <button
@@ -495,7 +537,7 @@ export const StemRealPhotoGallery: React.FC = () => {
 
             {/* 5 Photos Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 pt-1">
-              {REAL_STEM_PHOTOS.filter((p) => p.minhChungCategory === 'mc3').map((item, idx) => (
+              {REAL_STEM_PHOTOS.filter((p) => p.id.startsWith('mc-3-cai-tien-cau-thang')).map((item, idx) => (
                 <div
                   key={item.id}
                   onClick={() => setSelectedPhoto(item)}
@@ -519,6 +561,124 @@ export const StemRealPhotoGallery: React.FC = () => {
                   <div className="p-3.5 space-y-1.5">
                     <h5 className="font-serif text-xs font-bold text-wood-900 line-clamp-2 leading-snug group-hover:text-forest-800 transition-colors">
                       {item.title.replace(/^Bước \d+:\s*/, '')}
+                    </h5>
+                    <p className="text-[11px] text-wood-600 line-clamp-3 leading-relaxed">
+                      {item.caption}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* MINH CHỨNG CẢI TIẾN MÔ HÌNH NHÀ DÀI Ê-ĐÊ (SAU CẢI TIẾN) */}
+          <div className="rounded-3xl border-2 border-amber-600/40 bg-gradient-to-br from-cream via-amber-50/60 to-cream p-5 sm:p-7 shadow-md space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-sandstone/80 pb-4">
+              <div className="flex items-start gap-3.5">
+                <div className="p-3 rounded-2xl bg-amber-600 text-cream shadow-sm shrink-0 mt-0.5">
+                  <Sparkles className="w-6 h-6 text-gold-200" />
+                </div>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300">
+                      Sản phẩm hoàn thiện sau cải tiến
+                    </span>
+                    <span className="px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-forest-100 text-forest-800 border border-forest-300">
+                      Minh chứng 3
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span>Đạt chuẩn STEAM</span>
+                    </span>
+                  </div>
+                  <h4 className="font-serif text-lg sm:text-xl font-bold text-wood-950 leading-snug">
+                    MINH CHỨNG CẢI TIẾN MÔ HÌNH NHÀ DÀI Ê-ĐÊ
+                  </h4>
+                  <p className="text-xs sm:text-sm text-wood-800 leading-relaxed font-medium">
+                    • Hoàn thiện cầu thang đực, cầu thang cái với các họa tiết đặc trưng;
+                    <br />
+                    • Bổ sung bếp lửa trong nhà và bộ chày, cối trên sàn hiên;
+                    <br />
+                    • Nhằm tăng tính xác thực văn hóa, tính thẩm mỹ và giá trị trải nghiệm của sản phẩm.
+                  </p>
+                </div>
+              </div>
+              <span className="text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1.5 rounded-full shrink-0 self-start sm:self-auto">
+                4 Góc chụp thực tế
+              </span>
+            </div>
+
+            {/* 3 Trụ cột giá trị: Xác thực văn hóa - Tính thẩm mỹ - Giá trị trải nghiệm */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <div className="p-4 rounded-2xl bg-cream/95 border border-amber-200 space-y-1.5 shadow-sm">
+                <div className="flex items-center gap-2 text-forest-800">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wide">
+                    01 · Tính xác thực văn hóa
+                  </span>
+                </div>
+                <h5 className="text-xs sm:text-sm font-bold text-wood-900">
+                  Cầu thang Kpal/Ngă, Bếp lửa &amp; Chày cối
+                </h5>
+                <p className="text-[11px] sm:text-xs text-wood-700 leading-relaxed">
+                  Cầu thang cái khắc đôi bầu sữa mẹ và trăng khuyết; bếp lửa than hồng bập bùng ở gian Gah và bộ chày cối giã gạo trên sàn hiên phản ánh chân thực nhịp sống mẫu hệ Tây Nguyên.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-cream/95 border border-amber-200 space-y-1.5 shadow-sm">
+                <div className="flex items-center gap-2 text-amber-800">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wide">
+                    02 · Tính thẩm mỹ nghệ thuật
+                  </span>
+                </div>
+                <h5 className="text-xs sm:text-sm font-bold text-wood-900">
+                  Tỉ lệ cân đối, Sa bàn &amp; Tiểu cảnh
+                </h5>
+                <p className="text-[11px] sm:text-xs text-wood-700 leading-relaxed">
+                  Phối màu gỗ ấm trầm, mái dốc thanh thoát; bục sa bàn kết hợp tiểu cảnh đá rêu, cây rừng tự nhiên làm tôn lên vẻ đẹp kỳ vĩ của không gian văn hóa sử thi.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-cream/95 border border-amber-200 space-y-1.5 shadow-sm">
+                <div className="flex items-center gap-2 text-gold-800">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wide">
+                    03 · Giá trị trải nghiệm
+                  </span>
+                </div>
+                <h5 className="text-xs sm:text-sm font-bold text-wood-900">
+                  Tương tác trực quan &amp; Tích hợp QR
+                </h5>
+                <p className="text-[11px] sm:text-xs text-wood-700 leading-relaxed">
+                  Cho phép học sinh và giám khảo quan sát trực tiếp chi tiết kiến trúc, quét mã QR trên sa bàn để mở rộng học liệu số và tương tác 3D trong bảo tàng.
+                </p>
+              </div>
+            </div>
+
+            {/* 4 Photos Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
+              {REAL_STEM_PHOTOS.filter((p) => p.id.startsWith('mc-3-mo-hinh-sau-cai-tien')).map((item, idx) => (
+                <div
+                  key={item.id}
+                  onClick={() => setSelectedPhoto(item)}
+                  className="group relative bg-cream border border-sandstone rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-amber-500 transition-all cursor-pointer flex flex-col justify-between"
+                >
+                  <div className="relative aspect-4/3 bg-wood-950 overflow-hidden">
+                    <img
+                      src={item.imageSrc}
+                      alt={item.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-wood-950/75 via-transparent to-transparent" />
+                    <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-amber-600 text-cream text-[10px] font-bold shadow-sm">
+                      Góc chụp {idx + 1}
+                    </span>
+                    <span className="absolute bottom-2.5 right-2.5 p-1.5 rounded-full bg-wood-900/80 text-cream opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                  <div className="p-4 space-y-1.5">
+                    <h5 className="font-serif text-xs sm:text-sm font-bold text-wood-900 line-clamp-2 leading-snug group-hover:text-forest-800 transition-colors">
+                      {item.title}
                     </h5>
                     <p className="text-[11px] text-wood-600 line-clamp-3 leading-relaxed">
                       {item.caption}
